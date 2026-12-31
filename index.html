@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour Hana • 2027</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background: radial-gradient(circle at top, #5c1627 0%, #2b0912 100%);
+      color: #fdf6e3;
+      text-align: center;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #43101d;
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      border-radius: 22px;
+      padding: 28px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hidden { display: none !important; }
+    .seal {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #e7c65a, #c29b28);
+      color: #43101d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+    h1, h2 {
+      margin: 6px 0 10px;
+      color: #f3d778;
+      font-weight: normal;
+      letter-spacing: 0.5px;
+    }
+    p.subtitle {
+      font-family: system-ui, sans-serif;
+      font-size: 14px;
+      opacity: 0.85;
+      margin-bottom: 18px;
+    }
+    input[type="password"] {
+      width: 190px;
+      padding: 12px;
+      font-size: 20px;
+      text-align: center;
+      letter-spacing: 5px;
+      border-radius: 12px;
+      border: 1.5px solid #d4af37;
+      background: #2b0912;
+      color: #f3d778;
+      outline: none;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(145deg, #e7c65a, #c29b28);
+      color: #2b0912;
+      font-family: system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .letter {
+      text-align: left;
+      background: #fffaf0;
+      color: #3a121c;
+      padding: 20px;
+      border-radius: 14px;
+      line-height: 1.65;
+      font-size: 15px;
+      margin: 18px 0;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.08);
+    }
+    .section-title {
+      font-size: 19px;
+      color: #f3d778;
+      margin: 22px 0 10px;
+    }
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .polaroid {
+      background: #fdf6e3;
+      padding: 7px 7px 20px;
+      border-radius: 4px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+      transform: rotate(-1.5deg);
+    }
+    .polaroid:nth-child(even) { transform: rotate(1.8deg); }
+    .polaroid img {
+      width: 100%;
+      height: 135px;
+      object-fit: cover;
+      display: block;
+      background: #e9dec5;
+      border-radius: 2px;
+    }
+    .polaroid span {
+      display: block;
+      margin-top: 6px;
+      color: #5c1627;
+      font-size: 14px;
+    }
+    .music-box {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+    .finale {
+      margin-top: 24px;
+      font-size: 20px;
+      color: #f3d778;
+    }
+    #err {
+      font-family: system-ui, sans-serif;
+      color: #ffb3c1;
+      font-size: 13px;
+      min-height: 18px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Lock Screen -->
+  <div id="lock" class="card">
+    <div class="seal">❤</div>
+    <h1>À mon p'tit cœur</h1>
+    <p class="subtitle">ouvre-moi • Entre le code secret</p>
+    <input id="code" type="password" inputmode="numeric" maxlength="7" placeholder="•••••••" />
+    <br />
+    <button class="btn" onclick="unlock()">Ouvrir</button>
+    <div id="err"></div>
+  </div>
+
+  <!-- Gift Screen -->
+  <div id="gift" class="card hidden">
+    <div class="seal">✨</div>
+    <h1>À ma sœur d'amour</h1>
+
+    <div class="letter">
+      Eyounii 2027 dakhltt w Ana m3aya meilleure copine f da l monde kolll kl youm nzid n confirmé bli khyart sa7baa mtt3wdch b knoz dnya 7yati mkn9drch n imginiha bla bikkk ya eyouniii wallah 7tatekk ler classe w t3rf ch7al nbghik ya ghalyaa ta3 glbi b3ida 3lya bs7 mknch li 9ribb 9dekkk l glbii nbghiiiiiiiiiiiiiiikkkk mon p'tit cœur l vitamine ta3i l9mer Li mdawi mvv w sucre Li m7lihaaa nhbekk à l'infini.<br /><br />
+      <strong>Tu resteras dans ma vie pour toujours.</strong>
+    </div>
+
+    <div class="section-title">Ma personne préférée</div>
+    <div class="polaroid-grid">
+      <div class="polaroid"><img src="1.jpg" alt="Photo 1" /><span>❤</span></div>
+      <div class="polaroid"><img src="2.jpg" alt="Photo 2" /><span>❤</span></div>
+      <div class="polaroid"><img src="3.jpg" alt="Photo 3" /><span>❤</span></div>
+    </div>
+
+    <div class="section-title">Nos petits moments</div>
+    <div class="polaroid-grid">
+      <div class="polaroid"><img src="4.jpg" alt="Photo 4" /><span>❤</span></div>
+      <div class="polaroid"><img src="5.jpg" alt="Photo 5" /><span>❤</span></div>
+      <div class="polaroid"><img src="6.jpg" alt="Photo 6" /><span>❤</span></div>
+    </div>
+
+    <div class="music-box">
+      <div class="section-title" style="margin-top:0;">Une chanson pour toi</div>
+      <p class="subtitle" style="margin-bottom:8px;">HANA</p>
+      <a class="btn" href="https://vt.tiktok.com/ZSGckRY9k/" target="_blank" rel="noopener">► appuie pour écouter</a>
+    </div>
+
+    <div class="finale">
+      Direction 2027 ensemble ✨
+    </div>
+  </div>
+
+  <script>
+    function unlock() {
+      const val = document.getElementById("code").value.trim();
+      if (val === "0102007") {
+        document.getElementById("lock").classList.add("hidden");
+        document.getElementById("gift").classList.remove("hidden");
+      } else {
+        document.getElementById("err").textContent = "Code incorrect";
+      }
+    }
+    document.getElementById("code").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") unlock();
+    });
+  </script>
+</body>
+</html>
